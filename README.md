@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+📊 Data Selection
 
-## Getting Started
+I selected Cricket Player Statistics as the dataset for this project.
 
-First, run the development server:
+Cricket is one of the most popular sports worldwide, especially in countries like India, Australia, and England. Millions of users search daily for player performance metrics such as runs, centuries, and roles.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Dataset Fields Used:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Player Name
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Role
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Country
 
-## Learn More
+Runs
 
-To learn more about Next.js, take a look at the following resources:
+Centuries
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This structured data is used to dynamically generate SEO-optimized player profile pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🔎 2️⃣ Keyword Research
 
-## Deploy on Vercel
+Now paste this section 👇
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Keyword Research
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Keyword research was conducted using tools like:
+
+Google Keyword Planner
+
+Ubersuggest
+
+Google Search Suggestions
+
+Target Keywords Identified:
+Keyword	Reason
+Cricket player stats	High search volume
+Virat Kohli runs	Player-specific traffic
+Rohit Sharma statistics	SEO niche keyword
+MS Dhoni career stats	Evergreen search
+Indian cricket players list	Informational search
+
+These keywords were selected based on:
+
+Search popularity
+
+Relevance to dataset
+
+SEO ranking potential
+
+🧠 3️⃣ SEO Strategy Implemented
+
+Paste this 👇
+
+SEO Optimization Strategy
+
+The website implements several SEO best practices:
+
+1. Server-Side Rendering (SSR)
+
+Next.js renders pages on the server, ensuring search engines can crawl fully populated HTML pages.
+
+2. Dynamic SEO Titles
+
+Each player page has a unique SEO title.
+
+Example:
+
+Virat Kohli Stats | Cricket Player Profile
+
+3. Meta Descriptions
+
+Each page includes optimized meta descriptions to improve click-through rates.
+
+4. SEO-Friendly URLs
+
+Dynamic routes generate readable URLs:
+
+/players/virat-kohli
+
+
+This improves search ranking and user experience.
+
+5. OpenGraph Metadata
+
+OpenGraph tags are implemented for better social media sharing previews.
+
+📈 4️⃣ Programmatic SEO Pages
+
+Paste this 👇
+
+Programmatic SEO Pages
+
+Dynamic pages are generated programmatically using Next.js routing.
+
+Each player has a dedicated SEO page containing:
+
+Performance stats
+
+Role information
+
+Country
+
+Career achievements
+
+Example pages:
+
+/players/virat-kohli
+
+/players/rohit-sharma
+
+/players/ms-dhoni
+
+This allows scalable SEO page generation for large datasets.
+
+🧪 5️⃣ SEO Testing
+
+Paste this 👇
+
+SEO Testing
+
+The website was tested using:
+
+Google Lighthouse
+
+Chrome DevTools
+
+Results:
+
+SEO Score: High
+
+Performance: Optimized
+
+Mobile Friendly: Yes
+
+Crawlable HTML: Yes
