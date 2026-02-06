@@ -1,95 +1,69 @@
 import players from "@/data/players.json";
+import Image from "next/image";
 
-export default async function PlayerPage({ params }) {
-  // ✅ Fix params Promise error
-  const { id } = await params;
+// ✅ Define params type
+type PageProps = {
+  params: {
+    id: string;
+  };
+};
 
-  // ✅ Find player by id
-  const player = players.find((p) => p.id === id);
+export default async function PlayerPage({ params }: PageProps) {
+  const { id } = params;   // ✅ No await needed now
 
-  // ✅ If player not found
+  const player = players.find(
+    (p) => p.id === id
+  );
+
   if (!player) {
-    return (
-      <div style={{ padding: "40px", textAlign: "center" }}>
-        <h1>Player Not Found</h1>
-      </div>
-    );
+    return <h1>Player Not Found</h1>;
   }
 
-  // ✅ Beautiful UI
   return (
     <div
       style={{
-        minHeight: "100vh",
-        background: "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
         padding: "40px",
+        display: "flex",
+        gap: "40px",
+        alignItems: "center",
+        background: "linear-gradient(135deg,#0f2027,#203a43,#2c5364)",
+        minHeight: "100vh",
+        color: "white",
       }}
     >
-      <div
-        style={{
-          background: "#ffffff",
-          borderRadius: "20px",
-          padding: "30px",
-          display: "flex",
-          gap: "40px",
-          alignItems: "center",
-          maxWidth: "900px",
-          width: "100%",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
-        }}
-      >
-        {/* ✅ Player Image */}
-        <img
-          src={player.image}
-          alt={player.name}
-          width="280"
-          height="280"
-          style={{
-            borderRadius: "20px",
-            objectFit: "cover",
-          }}
-        />
+      <Image
+        src={player.image}
+        alt={player.name}
+        width={300}
+        height={300}
+        style={{ borderRadius: "20px" }}
+      />
 
-        {/* ✅ Player Info */}
-        <div>
-          <h1 style={{ fontSize: "32px", marginBottom: "10px" }}>
-            {player.name}
-          </h1>
+      <div>
+        <h1 style={{ fontSize: "36px" }}>{player.name}</h1>
+        <p><b>Country:</b> {player.country}</p>
 
-          <p style={{ fontSize: "18px", marginBottom: "20px" }}>
-            <b>Country:</b> {player.country}
-          </p>
+        <div style={{ display: "flex", gap: "20px", marginTop: "20px" }}>
+          <div
+            style={{
+              padding: "20px",
+              background: "#ffffff22",
+              borderRadius: "12px",
+            }}
+          >
+            <h2>{player.runs}</h2>
+            <p>Runs</p>
+          </div>
 
-          {/* Stats Cards */}
-          <div style={{ display: "flex", gap: "20px" }}>
-            <div
-              style={{
-                background: "#f1f5f9",
-                padding: "20px",
-                borderRadius: "12px",
-                textAlign: "center",
-                minWidth: "120px",
-              }}
-            >
-              <h2 style={{ margin: 0 }}>{player.runs}</h2>
-              <p style={{ margin: 0 }}>Runs</p>
-            </div>
-
-            <div
-              style={{
-                background: "#f1f5f9",
-                padding: "20px",
-                borderRadius: "12px",
-                textAlign: "center",
-                minWidth: "120px",
-              }}
-            >
-              <h2 style={{ margin: 0 }}>{player.matches}</h2>
-              <p style={{ margin: 0 }}>Matches</p>
-            </div>
+          <div
+            style={{
+              padding: "20px",
+              background: "#ffffff22",
+              borderRadius: "12px",
+            }}
+          >
+            <h2>{player.matches}</h2>
+            <p>Matches</p>
           </div>
         </div>
       </div>
