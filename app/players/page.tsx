@@ -1,51 +1,70 @@
-import { Metadata } from "next";
+import players from "@/data/players.json";
 import Link from "next/link";
-import players from "../../data/players.json";
-
-export const metadata: Metadata = {
-  title: "Cricket Player Stats | Top Indian Cricketers",
-  description:
-    "Explore detailed cricket player statistics including runs, roles, and career achievements of top Indian cricketers.",
-  openGraph: {
-    title: "Cricket Player Stats",
-    description:
-      "SEO-optimized cricket player profiles built with Next.js server-side rendering.",
-    url: "http://localhost:3000/players",
-    type: "website",
-  },
-};
 
 export default function PlayersPage() {
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>🏏 Cricket Player Stats</h1>
+    <main
+      style={{
+        minHeight: "100vh",
+        padding: "40px",
+        background: "#f3f4f6",
+      }}
+    >
+      {/* Title */}
+      <h1
+        style={{
+          textAlign: "center",
+          fontSize: "2.2rem",
+          marginBottom: "40px",
+        }}
+      >
+        🏏 Cricket Player Stats
+      </h1>
 
+      {/* Grid */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "20px",
-          marginTop: "20px",
+          gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))",
+          gap: "30px",
+          maxWidth: "1100px",
+          margin: "auto",
         }}
       >
-        {players.map((player: any) => (
+        {players.map((player) => (
           <Link
             key={player.id}
             href={`/players/${player.id}`}
-            style={{
-              border: "1px solid #ddd",
-              padding: "15px",
-              borderRadius: "10px",
-              textDecoration: "none",
-              color: "black",
-              background: "#f9f9f9",
-            }}
+            style={{ textDecoration: "none", color: "black" }}
           >
-            <h3>{player.name}</h3>
-            <p>{player.country}</p>
+            <div
+              style={{
+                background: "white",
+                padding: "20px",
+                borderRadius: "16px",
+                textAlign: "center",
+                boxShadow: "0 6px 18px rgba(0,0,0,0.08)",
+                transition: "0.3s",
+              }}
+            >
+              <img
+                src={player.image}
+                alt={player.name}
+                style={{
+                  width: "140px",
+                  height: "140px",
+                  objectFit: "cover",
+                  borderRadius: "50%",
+                  marginBottom: "12px",
+                }}
+              />
+
+              <h3>{player.name}</h3>
+              <p style={{ opacity: 0.7 }}>{player.country}</p>
+            </div>
           </Link>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

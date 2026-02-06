@@ -2,25 +2,35 @@
   {
     "id": "virat-kohli",
     "name": "Virat Kohli",
-    "runs": 26000,
-    "centuries": 80,
-    "role": "Batsman",
-    "country": "India"
+    "country": "India",
+    "image": "/players/virat.jpg",
+    "runs": 13848,
+    "matches": 292
   },
   {
     "id": "rohit-sharma",
     "name": "Rohit Sharma",
-    "runs": 18000,
-    "centuries": 45,
-    "role": "Batsman",
-    "country": "India"
+    "country": "India",
+    "image": "/players/rohit.jpg",
+    "runs": 10709,
+    "matches": 262
   },
   {
     "id": "ms-dhoni",
     "name": "MS Dhoni",
-    "runs": 17000,
-    "centuries": 16,
-    "role": "Wicket Keeper",
-    "country": "India"
-  }
+    "country": "India",
+    "image": "/players/dhoni.jpg",
+    "runs": 10773,
+    "matches": 350
+  },
+  {
+  "id": "sachin-tendulkar",
+  "name": "Sachin Tendulkar",
+  "country": "India",
+  "image": "/players/sachin-tendulkar.jpg",
+  "runs": 18426,
+  "matches": 463
+}
+
+  
 ]
