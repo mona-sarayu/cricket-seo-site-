@@ -1,29 +1,25 @@
 import players from "@/data/players.json";
 import Image from "next/image";
 
-// ✅ Static params for Vercel build
-export async function generateStaticParams() {
-  return players.map((player) => ({
-    id: player.id,
-  }));
-}
-
-// ✅ Define params type
+// ✅ IMPORTANT: params is a Promise in production
 type PageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
 export default async function PlayerPage({ params }: PageProps) {
-  const { id } = params;
+  // ✅ MUST await params (this fixes Vercel)
+  const { id } = await params;
 
-  const player = players.find(
-    (p) => p.id === id
-  );
+  const player = players.find((p) => p.id === id);
 
   if (!player) {
-    return <h1>Player Not Found</h1>;
+    return (
+      <div style={{ padding: "40px" }}>
+        <h1>Player Not Found</h1>
+      </div>
+    );
   }
 
   return (
